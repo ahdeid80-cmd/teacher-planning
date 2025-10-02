@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Teacher Hours Manager</title>
+  <meta name="theme-color" content="#3b82f6">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/icon.svg">
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Splash / Language & Institutes setup -->
+    <main id="page-language" class="page active">
+      <div class="card">
+        <h1 data-i18n="appTitle">Teacher Hours Manager</h1>
+        <p data-i18n="subTitle">اختر اللغة وأدخل معاهدك للبدء</p>
+
+        <div class="row">
+          <label data-i18n="language">Language / اللغة</label>
+          <select id="langSelect">
+            <option value="ar">العربية</option>
+            <option value="en" selected>English</option>
+            <option value="fr">Français</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label data-i18n="exchange">LBP → USD rate (set to your preferred)</label>
+          <input id="exchangeRate" type="number" min="1" step="0.01" value="15000">
+        </div>
+
+        <hr>
+        <h3 data-i18n="institutes">Institutes / المعاهد</h3>
+        <div id="institutesList"></div>
+        <button id="addInstituteBtn">+ <span data-i18n="addInstitute">Add institute</span></button>
+
+        <div class="actions">
+          <button id="toMainBtn" class="primary">Start / ابدأ</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Main app -->
+    <nav class="topbar">
+      <div class="brand"><img src="/icon.svg" alt="logo" class="logo"> <span data-i18n="appTitleShort">HoursManager</span></div>
+      <div class="top-actions">
+        <button id="btnExport" title="Export data">Export</button>
+        <button id="btnImport" title="Import data">Import</button>
+        <button id="btnSettings" title="Settings">⚙️</button>
+      </div>
+    </nav>
+
+    <main id="page-main" class="page">
+      <div class="grid">
+        <section class="card">
+          <h2 data-i18n="enterEntry">Enter session</h2>
+          <div class="row">
+            <label data-i18n="date">Date</label>
+            <input id="entryDate" type="date">
+          </div>
+          <div class="row">
+            <label data-i18n="institute">Institute</label>
+            <select id="entryInstitute"></select>
+          </div>
+          <div class="row">
+            <label data-i18n="hours">Hours (or sessions)</label>
+            <input id="entryHours" type="number" min="0" step="0.5" value="1">
+          </div>
+          <div class="row">
+            <label data-i18n="note">Note</label>
+            <input id="entryNote" type="text" placeholder="Optional">
+          </div>
+          <div class="actions">
+            <button id="saveEntryBtn" class="primary" data-i18n="save">Save</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="privateSummary">Private institutes — Monthly</h2>
+          <div class="row">
+            <label data-i18n="month">Month</label>
+            <input id="monthPicker" type="month">
+          </div>
+          <div id="privateSummary"></div>
+        </section>
+
+        <section class="card">
+          <h2 data-i18n="officialSummary">Official institutes — Monthly & Annual</h2>
+          <div class="row">
+            <label data-i18n="month">Month</label>
+            <input id="monthPickerOfficial" type="month">
+          </div>
+          <div id="officialSummary"></div>
+          <hr>
+          <h4 data-i18n="schoolYear">School year (all months saved)</h4>
+          <div id="officialYearSummary"></div>
+        </section>
+
+        <section class="card wide">
+          <h2 data-i18n="entries">Entries (editable)</h2>
+          <div id="entriesList"></div>
+        </section>
+      </div>
+    </main>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card">
+        <h3 data-i18n="settings">Settings</h3>
+        <div class="row">
+          <label data-i18n="exchange">LBP → USD rate</label>
+          <input id="exchangeRateModal" type="number" min="1" step="0.01">
+        </div>
+        <div class="actions">
+          <button id="saveSettings">Save</button>
+          <button id="closeModal">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <input id="importFile" type="file" accept="application/json" class="hidden">
+
+    <template id="instituteRowTpl">
+      <div class="institute-row">
+        <input class="inst-name" placeholder="Institute name">
+        <select class="inst-type"><option value="private">Private</option><option value="official">Official</option></select>
+        <input class="inst-currency" placeholder="Currency (LBP or USD)" value="LBP">
+        <input class="inst-rate" placeholder="Rate per session">
+        <button class="remove-inst">✖</button>
+      </div>
+    </template>
+
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
